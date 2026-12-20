@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Website design | Forma Studio</title>
+<style>body{margin:0;background:#f6f7fa}#quote{max-width:570px;margin:auto;padding:16px 6px}html.framed body{background:transparent}.framed #quote{padding:0}
+/* Quotifyne — scoped, responsive and dependency-free */
+.qkw {
+  display:block;
+  container:qkw / inline-size;
+  width:100%;
+  max-width:600px;
+  margin:0 auto;
+  padding:0;
+  background:#fff;
+  color:#182337;
+  color-scheme:light;
+  border:1px solid #dfe3eb;
+  border-radius:20px;
+  overflow-wrap:anywhere;
+  box-shadow:0 12px 32px #1a26420a,0 2px 6px #1a264205;
+  text-align:left;
+  font: normal 14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.qkw, .qkw * {box-sizing:border-box;letter-spacing:normal}
+.qkw :is(input,select,button,a,label,textarea) {font:inherit;color:inherit;min-width:0;margin:0;text-transform:none}
+.qkw :is(button,a,select,.qkw-check) {cursor:pointer}
+.qkw :is(button,a,input,select,textarea):focus-visible {outline:3px solid var(--qk-brand);outline-offset:2px}
+.qkw > * {margin:0 6%}
+.qkw .qkw-head {padding:26px 0 7px}
+.qkw .qkw-brand {display:flex;align-items:center;gap:8px;color:var(--qk-brand);text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:750}
+.qkw .qkw-brand::before {content:"";flex:none;width:11px;height:11px;background:var(--qk-accent);border-radius:4px;box-shadow:inset 0 0 0 1px #0001}
+.qkw .qkw-title {margin:11px 0 0;font-family:inherit;font-weight:700;font-size:clamp(23px,6cqi,31px);line-height:1.15;letter-spacing:-.04em;color:inherit;text-transform:none}
+.qkw .qkw-intro {margin:6px 0 0;color:#606a7b;font-size:14px}
+.qkw .qkw-row,.qkw .qkw-control,.qkw .qkw-line {display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.qkw .qkw-row {padding:15px 0;border-bottom:1px solid #e8ebf0}
+.qkw .qkw-row:last-child {border-bottom:none}
+.qkw .qkw-control {flex:1}
+.qkw .qkw-label {display:block;font-weight:600;line-height:1.35}
+.qkw .qkw-unit {display:block;font-size:12px;font-weight:400;color:#606a7b;margin-top:3px}
+.qkw .qkw-amount {font-weight:600;max-width:42%;text-align:right}
+.qkw .qkw-amount.qkw-muted {font-weight:500;color:#606a7b}
+.qkw .qkw-label:has(.qkw-check) {display:flex;align-items:center;gap:10px;cursor:pointer}
+.qkw .qkw-check {height:19px;width:19px;flex:none;accent-color:var(--qk-brand)}
+.qkw :is(.qkw-select,.qkw-customer,.qkw-manual,.qkw-stepper) {width:100%;display:block;background:white;border-radius:10px;border:1px solid #cfd5df;min-height:42px;padding:8px 11px;box-shadow:0 2px 2px #1d285007}
+.qkw .qkw-control:has(.qkw-select) {display:contents}
+.qkw .qkw-row:has(.qkw-select) {flex-wrap:wrap;row-gap:8px}
+.qkw .qkw-row:has(.qkw-select) .qkw-label {flex:1}
+.qkw .qkw-select {order:1;flex:0 0 100%;text-overflow:ellipsis}
+.qkw .qkw-stepper {display:flex;width:auto;align-items:center;min-height:36px;padding:0;flex:none}
+.qkw .qkw-step,.qkw .qkw-quantity {width:34px;height:36px;background:none;border:none;box-shadow:none;padding:0;text-align:center;border-radius:9px;appearance:textfield}
+.qkw .qkw-step {color:var(--qk-brand);font-size:18px}
+.qkw .qkw-step:hover {background:#f1f3f8}
+.qkw .qkw-quantity {width:52px;font-weight:600}
+.qkw .qkw-quantity::-webkit-inner-spin-button,.qkw .qkw-quantity::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+.qkw .qkw-quantity[aria-invalid] {box-shadow:inset 0 0 0 2px #b92b26}
+.qkw .qkw-summary {background:#f3f5fa;background:color-mix(in srgb,var(--qk-accent) 7%,white);border-radius:14px;padding:16px 4%;margin-top:5px}
+.qkw .qkw-line {font-size:13px;color:#434f65}
+.qkw .qkw-line strong {text-align:right;max-width:60%;font-weight:600}
+.qkw .qkw-line + .qkw-line {margin-top:5px}
+.qkw .qkw-line:last-child {font-weight:600;color:var(--qk-brand)}
+.qkw .qkw-line:not(:first-child):last-child {padding-top:10px;margin-top:10px;border-top:1px solid #17223121}
+.qkw .qkw-line .qkw-total {font-size:clamp(20px,5.7cqi,28px);line-height:1.15;letter-spacing:-.04em;font-weight:720}
+.qkw .qkw-name {display:block;margin:16px 6% 12px}
+.qkw .qkw-customer::placeholder {color:#687386}
+.qkw .qkw-actions {display:flex;flex-wrap:wrap;gap:8px;padding-bottom:24px}
+.qkw .qkw-button {flex:1 0 auto;min-height:42px;border-radius:10px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #d5dbe5;text-decoration:none;font-weight:600;font-size:13px}
+.qkw .qkw-primary {background:var(--qk-accent);color:var(--qk-ink);border-color:#0001}
+.qkw .qkw-button:hover {filter:brightness(.95)}
+.qkw .qkw-button svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qkw :is(button:disabled,a:not([href])) {opacity:.55;cursor:not-allowed}
+.qkw .qkw-status:not(:empty),.qkw .qkw-error:not(:empty) {padding:0 0 16px;font-size:13px;color:#48556c}
+.qkw .qkw-error:not(:empty) {color:#b92b26;padding-top:12px}
+.qkw .qkw-manual {width:88%;height:130px;margin-bottom:20px}
+.qkw [hidden] {display:none!important}
+@container qkw (max-width:430px) {
+  .qkw .qkw-control:has(.qkw-stepper) {display:contents}
+  .qkw .qkw-row:has(.qkw-stepper) {flex-wrap:wrap;row-gap:8px}
+  .qkw .qkw-row:has(.qkw-stepper) .qkw-label {flex:1}
+  .qkw .qkw-stepper {order:1;flex-basis:100%}
+  .qkw .qkw-quantity {flex:1}
+  .qkw .qkw-step {width:44px;height:40px}
+  .qkw .qkw-button {flex-basis:42%;padding:8px 5px}
+  .qkw :is(.qkw-quantity,.qkw-select,.qkw-customer) {font-size:16px}
+}
+</style></head>
+<body><div id="quote"></div><script>
+/* Quotifyne | standalone quote widget. No global document handlers or dependencies. */
+(function (global) {
+  'use strict';
+  function node(parent, tag, cls, value) {
+    const n = document.createElement(tag);
+    if (cls) n.className = 'qkw-' + cls;
+    if (value != null) n.textContent = String(value);
+    parent.append(n);
+    return n;
+  }
+  function button(parent, label, action, cls) {
+    const b = node(parent, 'button', cls, label);
+    b.type = 'button';
+    b.addEventListener('click', action);
+    return b;
+  }
+  const glyphs = {
+    copy:'M9 9h11v12H9z M5 16H3V3h11v2',
+    print:'M6 8V3h12v5 M6 17H2V8h20v9h-4 M6 14h12v7H6z M17 11h1',
+    mail:'M2 5h20v14H2z M2 6l10 8L22 6',
+    message:'M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5z M8 10h8 M8 14h5'
+  };
+  function icon(el, id) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const path = document.createElementNS(ns, 'path');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    path.setAttribute('d', glyphs[id]);
+    svg.append(path);
+    el.prepend(svg);
+  }
+  // Calculate in integer currency units. Quantities use thousandths, rates use basis points.
+  function scaled(value, digits, limit) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 0 || n > limit) throw Error('Check prices, quantities and percentages.');
+    const [whole, fraction=''] = n.toFixed(7).split('.');
+    return BigInt(whole + fraction.slice(0, digits)) + (Number(fraction[digits]) >= 5 ? 1n : 0n);
+  }
+  const portion = (amount, multiplier, base) => (amount * multiplier + base/2n) / base;
+  function mount(el, c) {
+    const box = document.createElement('section');
+    box.className = 'qkw';
+    el.replaceChildren(box);
+    try {
+      setup(box,c);
+    } catch (e) {
+      box.replaceChildren();
+      node(box,'p','error','Check the quote settings. ' + e.message).role = 'alert';
+    }
+  }
+  function setup(box, c) {
+    const color = /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : '#3352cc';
+    const luma = color.slice(1).match(/../g).reduce((sum, hex, i) => {
+      const t = parseInt(hex,16)/255;
+      return sum + [0.2126,0.7152,0.0722][i] * (t<=0.04045 ? t/12.92 : ((t+0.055)/1.055)**2.4);
+    },0);
+    box.style.setProperty('--qk-accent', color);
+    box.style.setProperty('--qk-ink', luma > 0.175 ? '#000' : '#fff');
+    box.style.setProperty('--qk-brand',luma > 0.18 ? '#182438' : color);
+    const fmt = new Intl.NumberFormat('en-US',{style:'currency',currency:c.currency || 'USD'});
+    const digits = fmt.resolvedOptions().maximumFractionDigits;
+    const decimal = n => {
+      const s = String(n).padStart(digits+1,'0');
+      return digits ? s.slice(0,-digits) + '.' + s.slice(-digits) : s;
+    };
+    const money = n => fmt.format(decimal(n));
+    const rate = value => scaled(value ?? 0,2,100);
+    const discount = rate(c.discount), tax = rate(c.tax);
+    const title = c.title || 'Your estimate';
+    const head = node(box,'div','head');
+    node(head,'div','brand',c.brand || 'Estimate');
+    node(head,'h2','title',title);
+    if (c.description) node(head,'p','intro',c.description);
+    const list = node(box,'div','fields');
+    const rows = c.fields.map((f,i)=>{
+      const label = f.label || 'Item ' + (i+1);
+      const row = node(list,'div','row');
+      const control = node(row,'div','control');
+      const text = node(control,'label','label',label);
+      const price = scaled(f.price ?? 0,digits,1e9);
+      let input, options, minus, plus;
+      if (f.type === 'quantity') {
+        node(text,'span','unit', money(price) + ' / ' + (f.unit || 'unit'));
+        const stepper = node(control,'div','stepper');
+        const adjust = delta => {
+          input.value = Math.min(1e6,Math.max(0,Math.round(((input.valueAsNumber || 0)+delta)*1000)/1000));
+          refresh();
+        };
+        minus = button(stepper,'−',()=>adjust(-1),'step');
+        input = node(stepper,'input','quantity');
+        Object.assign(input,{type:'number',min:'0',max:'1000000',step:'0.001',required:true,value:String(f.value ?? 1)});
+        plus = button(stepper,'+',()=>adjust(1),'step');
+        minus.setAttribute('aria-label','Decrease ' + label);
+        plus.setAttribute('aria-label','Increase ' + label);
+      } else if (f.type === 'select') {
+        if (!f.options?.length) throw Error('Add an option for ' + label + '.');
+        input = node(control,'select','select');
+        options = f.options.map((o,j)=>{
+          const cost = scaled(o.price ?? 0,digits,1e9);
+          const name = o.label || 'Option ' + (j+1);
+          node(input,'option','',name + ' · ' + money(cost)).value = String(j);
+          return {name,cost};
+        });
+        input.selectedIndex = options[f.value] ? Number(f.value) : 0;
+      } else if (f.type === 'checkbox') {
+        input = node(text,'input','check');
+        input.type = 'checkbox';
+        input.checked = !!Number(f.value);
+        text.prepend(input);
+      } else if (f.type !== 'fixed') throw Error('Unknown field type.');
+      if (input) {
+        input.setAttribute('aria-label', label);
+        input.addEventListener('input',refresh);
+        input.addEventListener('change',refresh);
+        text.addEventListener('click',()=>input.focus());
+      }
+      const amount = node(row,'span','amount');
+      return () => {
+        let cost = price, name = label, enabled = true;
+        if (f.type === 'quantity') {
+          const n = input.valueAsNumber;
+          if (!input.validity.valid || !Number.isFinite(n) || n !== Number(n.toFixed(3))) {
+            amount.textContent = '—';
+            input.setAttribute('aria-invalid','true');
+            minus.disabled = plus.disabled = false;
+            return null;
+          }
+          input.removeAttribute('aria-invalid');
+          minus.disabled = n <= 0;
+          plus.disabled = n >= 1e6;
+          cost = portion(price,scaled(n,3,1e6),1000n);
+          name += ' × ' + n + (f.unit ? ' ' + f.unit : '') + ' @ ' + money(price);
+        } else if (f.type === 'select') {
+          const selected = options[input.selectedIndex];
+          cost = selected.cost;
+          name += ' · ' + selected.name;
+        } else if (f.type === 'checkbox') enabled = input.checked;
+        amount.textContent = (enabled ? '' : '+ ') + money(cost);
+        amount.classList.toggle('qkw-muted',!enabled);
+        return {name,cost:enabled ? cost : 0n,enabled};
+      };
+    });
+    const error = node(box,'div','error');
+    error.role = 'alert';
+    const summary = node(box,'div','summary');
+    function line(label,cls) {
+      const row = node(summary,'div','line');
+      node(row,'span','',label);
+      return node(row,'strong',cls);
+    }
+    const sub = (tax || discount) ? line('Subtotal','subtotal') : null;
+    const discountLabel = 'Discount (' + Number(discount)/100 + '%)';
+    const taxLabel = 'Tax (' + Number(tax)/100 + '%)';
+    const off = discount ? line(discountLabel,'discount') : null;
+    const vat = tax ? line(taxLabel,'tax') : null;
+    const total = line('Estimated total · ' + fmt.resolvedOptions().currency,'total');
+    total.setAttribute('aria-live','polite');
+    const nameLabel = node(box,'label','name');
+    const name = node(nameLabel,'input','customer');
+    Object.assign(name,{type:'text',placeholder:'Your name (optional)',autoComplete:'name',maxLength:100});
+    name.setAttribute('aria-label','Your name (optional)');
+    name.addEventListener('input',refresh);
+    const actions = node(box,'div','actions');
+    let report = '';
+    const copy = button(actions,'Copy',async()=>{
+      try {
+        await navigator.clipboard.writeText(report);
+        status.textContent = 'Copied to clipboard.';
+      } catch {
+        manual.hidden = false;
+        manual.value = report;
+        manual.select();
+        status.textContent = 'Select and copy the estimate below.';
+      }
+    },'button');
+    icon(copy,'copy');
+    const print = button(actions,'Print / PDF',()=>{
+      const w = window.open('','_blank');
+      if (!w) {status.textContent = 'Allow pop-ups to print your estimate.';return;}
+      const doc = w.document;
+      doc.title = title;
+      const style = doc.createElement('style');
+      style.textContent = 'body{font:15px/1.6 system-ui,sans-serif;max-width:680px;margin:6% auto;padding:18px;color:#162131;overflow-wrap:anywhere}pre{white-space:pre-wrap;font:inherit;border-top:3px solid;padding:18px 0}h1{font-size:26px}';
+      doc.head.append(style);
+      node(doc.body,'h1','',c.brand || 'Estimate');
+      node(doc.body,'pre','',report.slice(report.indexOf('\n')+1));
+      w.focus();
+      w.print();
+    },'button');
+    icon(print,'print');
+    function link(label,id) {
+      const a = node(actions,'a','button',label);
+      a.target='_blank';
+      a.rel='noopener noreferrer';
+      icon(a,id);
+      return a;
+    }
+    const wa = /^[1-9]\d{6,14}$/.test(c.phone || '') ? link('WhatsApp','message') : null;
+    const mail = /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(c.email || '') ? link('Email','mail') : null;
+    (wa || mail || print).classList.add('qkw-primary');
+    const status = node(box,'div','status');
+    status.role='status';
+    const manual = node(box,'textarea','manual');
+    manual.setAttribute('aria-label','Estimate text');
+    manual.readOnly=true;
+    function refresh() {
+      const data = rows.map(read=>read());
+      const valid = rows.length > 0 && data.every(Boolean);
+      manual.hidden = true;
+      status.textContent = '';
+      error.textContent = valid ? '' : rows.length ? 'Enter a quantity from 0 to 1,000,000 with up to 3 decimal places.' : 'Add a field to start estimating.';
+      copy.disabled = print.disabled = !valid;
+      if (!valid) {
+        [wa,mail].forEach(a=>a?.removeAttribute('href'));
+        [sub,off,vat,total].forEach(n=>{if(n)n.textContent = '—';});
+        delete total.dataset.total;
+        return;
+      }
+      const base = data.reduce((s,d)=>s+d.cost,0n);
+      const saved = portion(base,discount,10000n);
+      const added = portion(base-saved,tax,10000n);
+      const amount = base-saved+added;
+      const lines = [c.brand || 'Estimate',title,new Date().toLocaleDateString('en-GB')];
+      if (name.value.trim()) lines.push('Prepared for ' + name.value.trim());
+      lines.push('');
+      for (const d of data) if (d.enabled) lines.push(d.name + '   ' + money(d.cost));
+      lines.push('');
+      if (sub) lines.push('Subtotal   ' + (sub.textContent = money(base)));
+      if (off) lines.push(discountLabel + '   ' + (off.textContent = '−' + money(saved)));
+      if (vat) lines.push(taxLabel + '   ' + (vat.textContent = money(added)));
+      total.textContent = money(amount);
+      total.dataset.total = decimal(amount);
+      lines.push('Estimated total   ' + money(amount) + ' ' + fmt.resolvedOptions().currency);
+      if (mail) lines.push(c.email);
+      if (wa) lines.push('+' + c.phone);
+      report = lines.join('\n');
+      const encoded = encodeURIComponent(report);
+      if (wa) wa.href = 'https://wa.me/' + c.phone + '?text=' + encoded;
+      if (mail) mail.href = 'mailto:' + c.email + '?subject=' + encodeURIComponent(title) + '&body=' + encoded;
+    }
+    refresh();
+  }
+  global.QuoteWidget = {mount};
+})(window);
+
+QuoteWidget.mount(document.getElementById('quote'),{"brand":"Forma Studio","title":"Website design","description":"Choose a starting package and tailor your project.","color":"#5146ce","currency":"USD","tax":0,"discount":0,"phone":"","email":"","fields":[{"id":"project-type","type":"select","label":"Project type","price":0,"unit":"","value":0,"options":[{"label":"Business site · 5 pages","price":2400},{"label":"Landing page","price":950},{"label":"Online store · 8 pages","price":4200}]},{"id":"extra-pages","type":"quantity","label":"Extra pages","price":180,"unit":"page","value":2,"options":[]},{"id":"copywriting","type":"checkbox","label":"Copywriting","price":450,"unit":"","value":1,"options":[]},{"id":"priority-delivery","type":"checkbox","label":"Priority delivery","price":600,"unit":"","value":0,"options":[]}]});
+if(window.parent!==window){
+ document.documentElement.classList.add('framed');
+ new ResizeObserver(()=>parent.postMessage({type:'quote-height',height:document.body.offsetHeight},'*')).observe(document.body);
+}
+</script><footer style="text-align:center;padding:16px 16px 36px;font:15px/1.6 system-ui;color:#22213b">Quotifyne Lite · Website estimate example<br><a style="color:#5146ce" href="https://candemir73.gumroad.com/l/quotifyne">Build your own calculator with Quotifyne · $29</a></footer></body></html>
